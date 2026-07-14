@@ -4,7 +4,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
-public class Main {
+public class HMSApplication {
     private static HMSDataManager dataManager;
     private static HMSReport reporter;
     private static Scanner scanner;
@@ -24,7 +24,7 @@ public class Main {
         currentUser = null;
         
         // Add default admin for testing
-        Admin defaultAdmin = new Admin("Admin User", "admin@hms.com", "0000000000", "admin123");
+        Admin defaultAdmin = new Admin("admin", "Admin User", "admin@hms.com", "0000000000", "admin123");
         dataManager.addUser(defaultAdmin);
     }
 
@@ -81,32 +81,34 @@ public class Main {
 
     private static void loginMenu() {
         System.out.println("\n--- LOGIN ---");
-        System.out.print("Enter email: ");
-        String email = scanner.nextLine().trim();
+        System.out.print("Enter username: ");
+        String username = scanner.nextLine().trim();
         System.out.print("Enter password: ");
         String password = scanner.nextLine().trim();
         
-        User user = dataManager.loginUser(email, password);
+        User user = dataManager.loginUser(username, password);
         if (user != null) {
             currentUser = user;
             System.out.println("\nLogin successful! Welcome " + user.getName());
         } else {
-            System.out.println("\nInvalid email or password. Please try again.");
+            System.out.println("\nInvalid username or password. Please try again.");
         }
     }
 
     private static void registerPatient() {
         System.out.println("\n--- PATIENT REGISTRATION ---");
-        System.out.print("Enter name: ");
-        String name = scanner.nextLine().trim();
-        System.out.print("Enter email: ");
-        String email = scanner.nextLine().trim();
+        System.out.print("Enter username: ");
+        String username = scanner.nextLine().trim();
         
-        if (dataManager.findUserByEmail(email) != null) {
-            System.out.println("Email already registered!");
+        if (dataManager.findUserByUsername(username) != null) {
+            System.out.println("Username already taken!");
             return;
         }
         
+        System.out.print("Enter full name: ");
+        String name = scanner.nextLine().trim();
+        System.out.print("Enter email: ");
+        String email = scanner.nextLine().trim();
         System.out.print("Enter phone number: ");
         String phoneNumber = scanner.nextLine().trim();
         System.out.print("Enter password: ");
@@ -114,28 +116,30 @@ public class Main {
         System.out.print("Enter blood type (optional): ");
         String bloodType = scanner.nextLine().trim();
         
-        Patient patient = new Patient(name, email, phoneNumber, password);
+        Patient patient = new Patient(username, name, email, phoneNumber, password);
         if (!bloodType.isEmpty()) {
             patient.setBloodType(bloodType);
         }
         
         dataManager.addUser(patient);
         System.out.println("\nRegistration successful! Your Patient ID: " + patient.getPatientId());
-        System.out.println("You can now login with your email and password.");
+        System.out.println("You can now login with your username and password.");
     }
 
     private static void registerDoctor() {
         System.out.println("\n--- DOCTOR REGISTRATION ---");
-        System.out.print("Enter name: ");
-        String name = scanner.nextLine().trim();
-        System.out.print("Enter email: ");
-        String email = scanner.nextLine().trim();
+        System.out.print("Enter username: ");
+        String username = scanner.nextLine().trim();
         
-        if (dataManager.findUserByEmail(email) != null) {
-            System.out.println("Email already registered!");
+        if (dataManager.findUserByUsername(username) != null) {
+            System.out.println("Username already taken!");
             return;
         }
         
+        System.out.print("Enter full name: ");
+        String name = scanner.nextLine().trim();
+        System.out.print("Enter email: ");
+        String email = scanner.nextLine().trim();
         System.out.print("Enter phone number: ");
         String phoneNumber = scanner.nextLine().trim();
         System.out.print("Enter password: ");
@@ -145,10 +149,10 @@ public class Main {
         System.out.print("Enter license number: ");
         String licenseNumber = scanner.nextLine().trim();
         
-        Doctor doctor = new Doctor(name, email, phoneNumber, password, specialization, licenseNumber);
+        Doctor doctor = new Doctor(username, name, email, phoneNumber, password, specialization, licenseNumber);
         dataManager.addUser(doctor);
         System.out.println("\nRegistration successful! Your Doctor ID: " + doctor.getDoctorId());
-        System.out.println("You can now login with your email and password.");
+        System.out.println("You can now login with your username and password.");
     }
 
     private static void adminMenu() {
@@ -523,6 +527,7 @@ public class Main {
         System.out.println("\n--- DOCTOR PROFILE ---");
         Doctor doctor = (Doctor) currentUser;
         System.out.println("Doctor ID: " + doctor.getDoctorId());
+        System.out.println("Username: " + doctor.getUsername());
         System.out.println("Name: " + doctor.getName());
         System.out.println("Email: " + doctor.getEmail());
         System.out.println("Phone: " + doctor.getPhoneNumber());
@@ -543,10 +548,10 @@ public class Main {
         List<Doctor> doctors = null;
         
         if ("1".equals(searchType)) {
-            System.out.print("Enter doctor ID or name: ");
+            System.out.print("Enter doctor username or name: ");
             String query = scanner.nextLine().trim().toLowerCase();
             doctors = dataManager.getAllDoctors().stream()
-                    .filter(d -> d.getDoctorId().toLowerCase().contains(query) || 
+                    .filter(d -> d.getUsername().toLowerCase().contains(query) || 
                                d.getName().toLowerCase().contains(query))
                     .toList();
         } else if ("2".equals(searchType)) {
@@ -663,6 +668,7 @@ public class Main {
         System.out.println("\n--- PATIENT PROFILE ---");
         Patient patient = (Patient) currentUser;
         System.out.println("Patient ID: " + patient.getPatientId());
+        System.out.println("Username: " + patient.getUsername());
         System.out.println("Name: " + patient.getName());
         System.out.println("Email: " + patient.getEmail());
         System.out.println("Phone: " + patient.getPhoneNumber());
@@ -718,11 +724,6 @@ public class Main {
         
         System.out.print("Enter new email: ");
         String newEmail = scanner.nextLine().trim();
-        
-        if (dataManager.findUserByEmail(newEmail) != null) {
-            System.out.println("Email already registered.");
-            return;
-        }
         
         currentUser.setEmail(newEmail);
         System.out.println("Email changed successfully.");

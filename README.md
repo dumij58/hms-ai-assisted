@@ -5,7 +5,7 @@ A comprehensive Java-based Hospital Management System with role-based authentica
 ## Features
 
 ### 1. **Authentication & Authorization**
-- Login system with email and password
+- Login system with username and password
 - Role-based access control (Admin, Doctor, Patient)
 - User registration for Patients and Doctors
 - Password and email management for all users
@@ -129,8 +129,8 @@ java Main
 ```
 
 ## Default Admin Credentials
-- **Email**: admin@hms.com
-- **Password**: admin123
+- **Username**: `admin`
+- **Password**: `admin123`
 
 ## Usage Examples
 

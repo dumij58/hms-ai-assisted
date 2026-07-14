@@ -29,9 +29,9 @@ public class HMSDataManager {
         }
     }
 
-    public User findUserByEmail(String email) {
+    public User findUserByUsername(String username) {
         return users.stream()
-                .filter(u -> u.getEmail().equalsIgnoreCase(email))
+                .filter(u -> u.getUsername().equalsIgnoreCase(username))
                 .findFirst()
                 .orElse(null);
     }
@@ -43,13 +43,13 @@ public class HMSDataManager {
                 .orElse(null);
     }
 
-    public boolean authenticateUser(String email, String password) {
-        User user = findUserByEmail(email);
+    public boolean authenticateUser(String username, String password) {
+        User user = findUserByUsername(username);
         return user != null && user.getPassword().equals(password);
     }
 
-    public User loginUser(String email, String password) {
-        User user = findUserByEmail(email);
+    public User loginUser(String username, String password) {
+        User user = findUserByUsername(username);
         if (user != null && user.getPassword().equals(password)) {
             return user;
         }

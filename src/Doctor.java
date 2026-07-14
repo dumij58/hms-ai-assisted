@@ -4,9 +4,9 @@ public class Doctor extends User {
     private String specialization;
     private String licenseNumber;
 
-    public Doctor(String name, String email, String phoneNumber, String password, 
+    public Doctor(String username, String name, String email, String phoneNumber, String password,
                   String specialization, String licenseNumber) {
-        super(name, email, phoneNumber, password, "DOCTOR");
+        super(username, name, email, phoneNumber, password, "DOCTOR");
         doctorCount++;
         this.doctorId = "DOC" + (doctorCount);
         this.userId = this.doctorId;
@@ -46,6 +46,7 @@ public class Doctor extends User {
     public String toString() {
         return "Doctor{" +
                 "doctorId='" + doctorId + '\'' +
+                ", username='" + username + '\'' +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +

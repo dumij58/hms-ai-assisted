@@ -1,13 +1,15 @@
 public abstract class User {
     private static int userCount = 0;
     protected String userId;
+    protected String username;
     protected String name;
     protected String email;
     protected String phoneNumber;
     protected String password;
     protected String role;
 
-    public User(String name, String email, String phoneNumber, String password, String role) {
+    public User(String username, String name, String email, String phoneNumber, String password, String role) {
+        this.username = username;
         this.name = name;
         this.email = email;
         this.phoneNumber = phoneNumber;
@@ -30,6 +32,14 @@ public abstract class User {
 
     public void setUserId(String userId) {
         this.userId = userId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getName() {
@@ -72,6 +82,7 @@ public abstract class User {
     public String toString() {
         return "User{" +
                 "userId='" + userId + '\'' +
+                ", username='" + username + '\'' +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +

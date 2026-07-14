@@ -2,8 +2,8 @@ public class Admin extends User {
     private static int adminCount = 0;
     private String adminId;
 
-    public Admin(String name, String email, String phoneNumber, String password) {
-        super(name, email, phoneNumber, password, "ADMIN");
+    public Admin(String username, String name, String email, String phoneNumber, String password) {
+        super(username, name, email, phoneNumber, password, "ADMIN");
         adminCount++;
         this.adminId = "ADM" + (adminCount);
         this.userId = this.adminId;
@@ -25,6 +25,7 @@ public class Admin extends User {
     public String toString() {
         return "Admin{" +
                 "adminId='" + adminId + '\'' +
+                ", username='" + username + '\'' +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +

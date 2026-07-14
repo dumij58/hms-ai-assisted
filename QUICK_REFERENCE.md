@@ -11,7 +11,7 @@ java Main # Run
 ## 🔑 Default Credentials
 
 **Admin Account**
-- Email: `admin@hms.com`
+- Username: `admin`
 - Password: `admin123`
 
 ## 📊 Main Menu Options
@@ -82,8 +82,9 @@ java Main # Run
 
 ### Patient Registration
 ```
-Name:          (Full name)
-Email:         (Unique email)
+Username:      (Unique username)
+Full Name:     (Full name)
+Email:         (Email address)
 Phone:         (Phone number)
 Password:      (Secure password)
 Blood Type:    (Optional, e.g., O+, B-)
@@ -91,8 +92,9 @@ Blood Type:    (Optional, e.g., O+, B-)
 
 ### Doctor Registration
 ```
-Name:          (Full name)
-Email:         (Unique email)
+Username:      (Unique username)
+Full Name:     (Full name)
+Email:         (Email address)
 Phone:         (Phone number)
 Password:      (Secure password)
 Specialization: (e.g., Cardiology, Dermatology)

@@ -4,8 +4,8 @@ public class Patient extends User {
     private String medicalHistory;
     private String bloodType;
 
-    public Patient(String name, String email, String phoneNumber, String password) {
-        super(name, email, phoneNumber, password, "PATIENT");
+    public Patient(String username, String name, String email, String phoneNumber, String password) {
+        super(username, name, email, phoneNumber, password, "PATIENT");
         patientCount++;
         this.patientId = "PAT" + (patientCount);
         this.userId = this.patientId;
@@ -45,6 +45,7 @@ public class Patient extends User {
     public String toString() {
         return "Patient{" +
                 "patientId='" + patientId + '\'' +
+                ", username='" + username + '\'' +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
